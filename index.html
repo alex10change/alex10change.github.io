@@ -1,0 +1,495 @@
+<title>alex10change — AI-enabled Systematic Trading &amp; Risk Governance Research</title>
+<style>
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1713;
+      --surface: #221e18;
+      --ink: #efe8db;
+      --ink-muted: #ab9f8c;
+      --rule: #3a3428;
+      --accent: #e28b5c;
+      --accent-soft: #3a2a1c;
+      --mark: #e28b5c;
+    }
+  }
+  :root {
+    --bg: #f5f1e9;
+    --surface: #fffdf9;
+    --ink: #2c261e;
+    --ink-muted: #756a58;
+    --rule: #e4dac8;
+    --accent: #bf5b32;
+    --accent-soft: #f1ddc9;
+    --mark: #bf5b32;
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  :root[data-theme="dark"] {
+    --bg: #1a1713;
+    --surface: #221e18;
+    --ink: #efe8db;
+    --ink-muted: #ab9f8c;
+    --rule: #3a3428;
+    --accent: #e28b5c;
+    --accent-soft: #3a2a1c;
+    --mark: #e28b5c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f5f1e9;
+    --surface: #fffdf9;
+    --ink: #2c261e;
+    --ink-muted: #756a58;
+    --rule: #e4dac8;
+    --accent: #bf5b32;
+    --accent-soft: #f1ddc9;
+    --mark: #bf5b32;
+  }
+
+  /* language toggle: default EN, [data-lang="zh"] flips visibility */
+  .zh { display: none; }
+  :root[data-lang="zh"] .en { display: none; }
+  :root[data-lang="zh"] .zh { display: inline; }
+  :root[data-lang="zh"] p.zh,
+  :root[data-lang="zh"] div.zh,
+  :root[data-lang="zh"] li.zh,
+  :root[data-lang="zh"] h1.zh,
+  :root[data-lang="zh"] h2.zh,
+  :root[data-lang="zh"] h3.zh,
+  :root[data-lang="zh"] strong.zh { display: block; }
+  :root[data-lang="zh"] span.zh { display: inline; }
+
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* language switch button */
+  .langsw {
+    position: fixed;
+    top: 20px;
+    right: clamp(16px, 4vw, 40px);
+    z-index: 20;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 7px 16px;
+    cursor: pointer;
+  }
+  .langsw:hover { border-color: var(--accent); color: var(--accent); }
+
+  .shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 72px) clamp(20px, 4vw, 48px) 96px;
+    display: grid;
+    grid-template-columns: 200px minmax(0, 720px);
+    gap: clamp(24px, 5vw, 72px);
+    align-items: start;
+  }
+
+  nav.index {
+    position: sticky;
+    top: clamp(28px, 5vw, 72px);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+  }
+  nav.index .who {
+    font-family: var(--serif);
+    font-size: 19px;
+    letter-spacing: 0;
+    color: var(--ink);
+    margin: 0 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  nav.index .who .mark {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: var(--mark);
+    border-radius: 2px;
+    transform: rotate(45deg);
+    flex: none;
+  }
+  nav.index .role {
+    color: var(--ink-muted);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 22px;
+    max-width: 24ch;
+  }
+  nav.index ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+  nav.index li a {
+    display: block;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+  nav.index li a span.tag { color: var(--accent); margin-right: 8px; }
+  nav.index li a:hover { color: var(--ink); }
+
+  main { min-width: 0; }
+
+  header.identity {
+    padding-bottom: 28px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  header.identity h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(32px, 4.4vw, 44px);
+    margin: 0 0 10px;
+    text-wrap: balance;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  header.identity h1 .mark {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background: var(--mark);
+    border-radius: 4px;
+    transform: rotate(45deg);
+    flex: none;
+  }
+  header.identity .tagline {
+    font-family: var(--mono);
+    text-transform: uppercase;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 16px;
+  }
+  header.identity .lede { color: var(--ink-muted); max-width: 62ch; font-size: 16.5px; }
+
+  section { padding: 44px 0; border-bottom: 1px solid var(--rule); }
+  section:last-of-type { border-bottom: none; }
+
+  .entry-mark {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .entry-mark .num { color: var(--accent); }
+  .entry-mark .rule { flex: 1; height: 1px; background: var(--rule); }
+
+  h2.h { font-family: var(--serif); font-weight: 500; font-size: 23px; margin: 0 0 14px; text-wrap: balance; }
+  p { margin: 0 0 14px; max-width: 66ch; }
+  p:last-child { margin-bottom: 0; }
+
+  .interests { display: grid; gap: 18px; }
+  .interest h3 { font-family: var(--sans); font-weight: 600; font-size: 15.5px; margin: 0 0 4px; }
+  .interest p { color: var(--ink-muted); font-size: 15px; max-width: 60ch; margin: 0; }
+
+  /* compact flow diagram */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+  .flow .node {
+    background: var(--accent-soft);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .flow .arrow { color: var(--ink-muted); }
+  .diagram-caption { color: var(--ink-muted); font-size: 13px; font-style: italic; margin-top: 4px; }
+
+  .memo { padding: 16px 0; border-top: 1px solid var(--rule); }
+  .memo:first-of-type { border-top: none; padding-top: 0; }
+  .memo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 4px; flex-wrap: wrap; }
+  .memo-head h3 { font-family: var(--serif); font-weight: 500; font-size: 16.5px; margin: 0; text-wrap: balance; }
+  .status { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); white-space: nowrap; }
+  .memo p { color: var(--ink-muted); font-size: 14.5px; margin: 0; }
+
+  .cv-block { margin-bottom: 24px; }
+  .cv-block:last-child { margin-bottom: 0; }
+  .cv-block h3 {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+    margin: 0 0 12px;
+  }
+  .cv-row { display: grid; grid-template-columns: 128px 1fr; gap: 14px; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+  .cv-row:first-of-type { border-top: none; }
+  .cv-row .when { font-family: var(--mono); font-size: 12.5px; color: var(--ink-muted); padding-top: 2px; }
+  .cv-row .what strong { display: block; font-weight: 600; }
+  .cv-row .what span.org { color: var(--ink-muted); font-size: 14px; }
+  .cred-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cred-list span {
+    font-family: var(--mono);
+    font-size: 12px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 3px 11px;
+    color: var(--ink-muted);
+  }
+
+  .contact-links { display: flex; flex-wrap: wrap; gap: 22px; margin: 4px 0 20px; }
+  .contact-links a { font-family: var(--mono); font-size: 14px; }
+  .placeholder { color: var(--ink-muted); font-style: italic; }
+
+  footer {
+    max-width: 720px;
+    margin: 40px auto 0;
+    padding: 20px 0 0;
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 860px) {
+    .shell { grid-template-columns: 1fr; }
+    nav.index { position: static; padding-bottom: 20px; border-bottom: 1px solid var(--rule); margin-bottom: 12px; }
+    nav.index ol { display: flex; flex-wrap: wrap; border-top: none; }
+    nav.index li a { border-bottom: none; padding: 4px 10px 4px 0; }
+    .cv-row { grid-template-columns: 1fr; gap: 4px; }
+    footer { margin-left: 0; }
+  }
+</style>
+
+<button class="langsw" id="langsw" type="button" aria-label="Switch language">中文</button>
+
+<div class="shell">
+  <nav class="index" aria-label="Section index">
+    <p class="who"><span class="mark"></span>alex10change</p>
+    <p class="role">
+      <span class="en">AI-enabled Systematic Trading &amp; Risk Governance Researcher</span>
+      <span class="zh">AI 驱动的系统化交易与风险治理研究者</span>
+    </p>
+    <ol>
+      <li><a href="#focus"><span class="tag">§01</span><span class="en">Research Focus</span><span class="zh">研究方向</span></a></li>
+      <li><a href="#interests"><span class="tag">§02</span><span class="en">Research Interests</span><span class="zh">研究兴趣</span></a></li>
+      <li><a href="#platform"><span class="tag">§03</span><span class="en">Featured Platform</span><span class="zh">代表项目</span></a></li>
+      <li><a href="#memoranda"><span class="tag">§04</span><span class="en">Research Memoranda</span><span class="zh">研究笔记</span></a></li>
+      <li><a href="#background"><span class="tag">§05</span><span class="en">Background</span><span class="zh">背景</span></a></li>
+      <li><a href="#contact"><span class="tag">§06</span><span class="en">Contact</span><span class="zh">联系方式</span></a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="identity">
+      <h1><span class="mark"></span>alex10change</h1>
+      <p class="tagline">
+        <span class="en">AI-enabled Systematic Trading &amp; Risk Governance Research</span>
+        <span class="zh">AI 驱动的系统化交易与风险治理研究</span>
+      </p>
+      <p class="lede en">
+        A researcher working at the intersection of AI agents, systematic research, and
+        governance controls for financial decision systems.
+      </p>
+      <p class="lede zh">
+        专注于 AI agent、系统化研究与金融决策系统治理三者交叉领域的研究者。
+      </p>
+    </header>
+
+    <section id="focus">
+      <div class="entry-mark"><span class="num">§01</span><span class="en">Research Focus</span><span class="zh">研究方向</span><span class="rule"></span></div>
+      <h2 class="h en">How should AI-driven financial decision systems be governed, not just optimized?</h2>
+      <h2 class="h zh">AI 驱动的金融决策系统，应当如何被治理，而不只是被优化？</h2>
+      <p class="en">
+        My research asks how AI agents and governance controls can jointly improve the
+        robustness, breadth, and accountability of systematic trading research — treating an
+        AI research platform as a decision system that must be auditable, not only predictive.
+      </p>
+      <p class="zh">
+        我的研究关注 AI agent 与治理机制如何共同提升系统化交易研究的稳健性、广度与可问责性——
+        把 AI 研究平台视为一个必须可审计的决策系统，而不只是一个预测引擎。
+      </p>
+    </section>
+
+    <section id="interests">
+      <div class="entry-mark"><span class="num">§02</span><span class="en">Research Interests</span><span class="zh">研究兴趣</span><span class="rule"></span></div>
+      <div class="interests">
+        <div class="interest">
+          <h3 class="en">AI Agents for Systematic Trading Research</h3>
+          <h3 class="zh">面向系统化交易研究的 AI Agent</h3>
+          <p class="en">A design-science view of AI agents assisting the research lifecycle, from hypothesis to deployment governance.</p>
+          <p class="zh">从设计科学的视角研究 AI agent 如何辅助从假设生成到部署治理的完整研究流程。</p>
+        </div>
+        <div class="interest">
+          <h3 class="en">LLM-assisted Alpha Discovery under False Discovery Control</h3>
+          <h3 class="zh">多重检验约束下的 LLM 辅助 Alpha 发现</h3>
+          <p class="en">Keeping LLM-accelerated hypothesis generation honest under multiple testing and regime shift.</p>
+          <p class="zh">在多重检验与市场结构变化下，约束 LLM 加速产生的研究假设,使其保持可信。</p>
+        </div>
+        <div class="interest">
+          <h3 class="en">Auditability &amp; Governance of AI Financial Systems</h3>
+          <h3 class="zh">AI 金融系统的可审计性与治理</h3>
+          <p class="en">Treating model risk, human oversight, and decision logging as design constraints, not afterthoughts.</p>
+          <p class="zh">把模型风险、人工监督与决策留痕作为系统设计约束,而非事后补充。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="platform">
+      <div class="entry-mark"><span class="num">§03</span><span class="en">Featured Platform</span><span class="zh">代表项目</span><span class="rule"></span></div>
+      <h2 class="h en">AIM — an AI-driven systematic trading research platform</h2>
+      <h2 class="h zh">AIM ——一个 AI 驱动的系统化交易研究平台</h2>
+      <p class="en">
+        AIM is an ongoing independent research project in which a small team of AI agents,
+        working under human review, carries systematic trading research from raw data to a
+        governed, auditable decision.
+      </p>
+      <p class="zh">
+        AIM 是一个持续进行的独立研究项目：一支由 AI agent 组成的小型团队,在人工审核之下,
+        将系统化交易研究从原始数据推进到一个受治理、可审计的决策。
+      </p>
+      <div class="flow" role="img" aria-label="Data to AI-agent research to governed decision">
+        <span class="node en">Data</span><span class="node zh">数据</span>
+        <span class="arrow">→</span>
+        <span class="node en">AI-agent research</span><span class="node zh">AI agent 研究</span>
+        <span class="arrow">→</span>
+        <span class="node en">Governed decision</span><span class="node zh">受治理的决策</span>
+      </div>
+      <p class="diagram-caption en">Simplified for public presentation — proprietary methods and any live results are intentionally not shown here.</p>
+      <p class="diagram-caption zh">此处为公开展示的简化版本——具体方法与任何实盘结果均未公开。</p>
+    </section>
+
+    <section id="memoranda">
+      <div class="entry-mark"><span class="num">§04</span><span class="en">Research Memoranda</span><span class="zh">研究笔记</span><span class="rule"></span></div>
+      <p class="en">Working papers in progress, developed alongside the platform above.</p>
+      <p class="zh">与上述平台同步展开的在写工作论文。</p>
+
+      <div class="memo">
+        <div class="memo-head">
+          <h3 class="en">A Design Framework for AI-assisted Systematic Trading Research</h3>
+          <h3 class="zh">AI 辅助系统化交易研究的设计框架</h3>
+          <span class="status en">Working paper — draft</span>
+          <span class="status zh">工作论文 · 草稿</span>
+        </div>
+        <p class="en">How to make an AI research pipeline itself an auditable, evaluable artifact.</p>
+        <p class="zh">如何让 AI 研究流程本身成为一个可审计、可评估的研究对象。</p>
+      </div>
+      <div class="memo">
+        <div class="memo-head">
+          <h3 class="en">False Discovery and Transaction-Cost Awareness in LLM-generated Hypotheses</h3>
+          <h3 class="zh">LLM 生成假设中的虚假发现与交易成本意识</h3>
+          <span class="status en">In progress</span>
+          <span class="status zh">进行中</span>
+        </div>
+        <p class="en">Cost- and breadth-aware acceptance criteria for LLM-accelerated hypothesis generation.</p>
+        <p class="zh">面向 LLM 加速假设生成的、兼顾成本与广度的接受标准。</p>
+      </div>
+      <div class="memo">
+        <div class="memo-head">
+          <h3 class="en">Audit Trails and Governance Controls for AI Financial Decision Systems</h3>
+          <h3 class="zh">AI 金融决策系统的审计留痕与治理控制</h3>
+          <span class="status en">In progress</span>
+          <span class="status zh">进行中</span>
+        </div>
+        <p class="en">What a defensible decision log should contain, without eliminating AI's speed advantage.</p>
+        <p class="zh">一份站得住脚的决策日志应包含什么内容,同时不牺牲 AI 研究的速度优势。</p>
+      </div>
+    </section>
+
+    <section id="background">
+      <div class="entry-mark"><span class="num">§05</span><span class="en">Background</span><span class="zh">背景</span><span class="rule"></span></div>
+
+      <div class="cv-block">
+        <h3 class="en">Education</h3>
+        <h3 class="zh">教育背景</h3>
+        <div class="cv-row"><span class="when">B.Eng.</span><div class="what"><strong class="en">Electrical Engineering &amp; Automation</strong><strong class="zh">电气工程及其自动化</strong><span class="org">Tianjin University of Science &amp; Technology</span></div></div>
+        <div class="cv-row"><span class="when">MBA</span><div class="what"><strong class="en">Full-time MBA (dual-certificate)</strong><strong class="zh">全日制 MBA（双证）</strong><span class="org">Nankai University</span></div></div>
+        <div class="cv-row"><span class="when">M.Eng.</span><div class="what"><strong class="en">Software Engineering</strong><strong class="zh">软件工程</strong><span class="org">University of Electronic Science and Technology of China</span></div></div>
+      </div>
+
+      <div class="cv-block">
+        <h3 class="en">Professional Experience</h3>
+        <h3 class="zh">工作经历</h3>
+        <div class="cv-row"><span class="when en">7+ yrs</span><span class="when zh">7+ 年</span><div class="what"><strong class="en">Internal Audit &amp; Risk Governance</strong><strong class="zh">内部审计与风险治理</strong><span class="org en">Public-sector organizations, including recent team-leadership responsibility</span><span class="org zh">公共部门相关机构,近年承担团队管理职责</span></div></div>
+        <div class="cv-row"><span class="when en">Ongoing</span><span class="when zh">进行中</span><div class="what"><strong class="en">Independent Research — AI-driven Systematic Trading (AIM)</strong><strong class="zh">独立研究项目 —— AI 驱动的系统化交易（AIM）</strong><span class="org en">Design, engineering, and governance of the platform in §03</span><span class="org zh">§03 所述平台的设计、工程与治理</span></div></div>
+      </div>
+
+      <div class="cv-block">
+        <h3 class="en">Credentials</h3>
+        <h3 class="zh">专业资格</h3>
+        <div class="cred-list">
+          <span>CGMA</span><span>CPA Australia</span><span>CET-6</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="entry-mark"><span class="num">§06</span><span class="en">Contact</span><span class="zh">联系方式</span><span class="rule"></span></div>
+      <p class="en">Open to conversations with prospective doctoral supervisors and collaborators working on AI governance, FinTech, and systematic research methods.</p>
+      <p class="zh">欢迎对 AI 治理、FinTech 与系统化研究方法感兴趣的潜在博士导师与合作者交流。</p>
+      <div class="contact-links">
+        <a href="https://github.com/alex10change">github.com/alex10change</a>
+        <a href="#" class="placeholder">linkedin.com/in/TODO</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="en">Research portfolio — living document</span>
+    <span class="zh">研究作品集 —— 持续更新中</span>
+    <span>Last revised: 2026-07</span>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('langsw');
+    function apply(lang) {
+      root.setAttribute('data-lang', lang);
+      root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      btn.textContent = lang === 'zh' ? 'EN' : '中文';
+      try { localStorage.setItem('site-lang', lang); } catch (e) {}
+    }
+    var saved = 'en';
+    try { saved = localStorage.getItem('site-lang') || 'en'; } catch (e) {}
+    apply(saved);
+    btn.addEventListener('click', function () {
+      apply(root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh');
+    });
+  })();
+</script>
